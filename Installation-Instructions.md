@@ -153,16 +153,19 @@ ansible -i multinode all -m ping
 ```  
   
 ### Generate Openstack Services Passwords:  
-Passwords used in our deployment are stored in /etc/kolla/passwords.yml file. All passwords are blank in this file and have to be filled either manually or by running random password generator:
+Passwords used in our deployment are stored in `/etc/kolla/passwords.yml` file. All passwords are blank in this file and have to be filled either manually or by running random password generator:
 ```
 kolla-genpwd
 ```  
 after passwords generated you can edit this file for custom passwords, for example edit Horizon admin login.  
   
-- Edit Openstack Deployment Configs:  
-kolla-ansible provides a well in-file document and options for `/etc/kolla/globals.yml`.  
+### Edit Openstack Deployment Configs:  
+`globals.yml` is the main configuration file for Kolla Ansible. There are a few options that are required to deploy Kolla Ansible.  
+all options and configurations are well in-file documented and can be choose easily.  
 you can edit the file or use [globals,yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/etc/kolla/globals.yml) as our kolla deployment config file.  
-`nano /etc/kolla/globals.yml`
+```
+nano /etc/kolla/globals.yml
+```
 
 - Copy Ceph Config file and Keyrings:  
 since kolla-ansible does not install Ceph directly and uses an external Ceph deployment,  
@@ -174,12 +177,20 @@ mkdir -p /etc/kolla/config/cinder/{cinder-backup,cinder-volume}
 follow this reference in order to copy ceph.conf and Openstack keyrings from existing Ceph files for wanted services:  
 [external-ceph-guide.html](https://docs.openstack.org/kolla-ansible/latest/reference/storage/external-ceph-guide.html)  
   
-- Deploy Openstack Services:  
+### Deploy Openstack Services:  
+1. Bootstrap servers with kolla deploy dependencies:  
 ```
 kolla-ansible -i ./multinode bootstrap-servers
+```
+2. Do pre-deployment checks for hosts:  
+```
 kolla-ansible -i ./multinode prechecks
+```
+3. Finally proceed to actual OpenStack deployment:
+```
 kolla-ansible -i ./multinode deploy
 ```  
+When this playbook finishes, OpenStack should be up, running and functional!  
   
 ### Using OpenStack:  
 1. install openstack cli:  
