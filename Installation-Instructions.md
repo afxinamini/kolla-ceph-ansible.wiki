@@ -93,7 +93,7 @@ git checkout stable-6.0
 pip install -r requirements.txt
 ```  
   
-# Create a hosts file:  
+### Create a hosts file:  
 ```
 nano hosts
 ```  
