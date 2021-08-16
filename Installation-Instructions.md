@@ -53,7 +53,8 @@
 ---------------------------------------------------------------------
 # Deployment Steps:
   
-Since Kolla Ansible does not provide support for provisioning and configuring a Ceph cluster directly,we should use a tool dedicated to this purpose, such as:  
+Since Kolla Ansible does not provide support for provisioning and configuring a Ceph cluster directly,  
+we should use a tool dedicated to this purpose, such as:  
 - ceph-ansible  
 - cephadm  
 in this scenario we are going to use ceph-ansible and deploy its services directly on os (without containerization)  
