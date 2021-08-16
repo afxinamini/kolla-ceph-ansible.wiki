@@ -66,7 +66,7 @@ source venv/bin/activate`
 `git clone https://github.com/ceph/ceph-ansible.git  
 cd ceph-ansible`  
   
-as we are going to use branch stable-6.0:  
+- as we are going to use branch stable-6.0:  
 `git checkout stable-6.0`  
   
 - install ceph ansible requirements:  
@@ -88,5 +88,28 @@ in our case we edit the osds.yaml to specify osd disks.
 `nano group_vars/osds.yml`  
 you can use [osds.yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/group_vars/osds.yml) as an example.  
   
+- create playbook:  
+you can use ceph-ansible site.yml.sample  
+`mv site.yml.sample site.yml`  
+or  
+`nano site.yml`  
+and then copy [site.yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/site.yml) in it.  
+  
+- test conectivity:  
+`ansible -i hosts -m ping all`  
+  
+- deploy ceph cluster:  
+`ansible-playbook -i hosts site.yml`  
+
+if mons failed on quorum ensure that each node can reach each other by their hostnames edit /etc/hosts on every node:  
+`nano /etc/hosts`  
+
 Ref: https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html 
+
+## Step 2: Deploy Kolla Ansible:
+### Install dependencies:  
+`sudo apt update  
+sudo apt install python3-dev libffi-dev gcc libssl-dev
+pip install 'ansible<3.0'`  
+
 
