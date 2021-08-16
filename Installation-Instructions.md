@@ -167,15 +167,48 @@ you can edit the file or use [globals,yml](https://github.com/afxinamini/kolla-c
 nano /etc/kolla/globals.yml
 ```
 
-- Copy Ceph Config file and Keyrings:  
-since kolla-ansible does not install Ceph directly and uses an external Ceph deployment,  
-we should integrate it with our existing Ceph backend:  
+### Copy Ceph Config file and Keyrings ([Reference](https://docs.openstack.org/kolla-ansible/latest/reference/storage/external-ceph-guide.html)):  
+Kolla Ansible does not provide support for provisioning and configuring a Ceph cluster directly.  
+Instead we should use our existing deployed Ceph.  
+Ceph storage pools and credentials are deployed in previous section, which is required by Kolla Ansible.  
+  
+1. Login in Controller node (VM1) and cat ceph.conf and keyrings files:
+```
+ssh user@controller-node
+sudo cat /etc/ceph/ceph.conf
+sudo cat /etc/ceph/ceph.client.{cinder,glance,cinder-backup}.keyring
+```  
+  
+2. create config directories:  
 ```
 mkdir -p /etc/kolla/config/{cinder,glance,nova}
 mkdir -p /etc/kolla/config/cinder/{cinder-backup,cinder-volume}
 ```  
-follow this reference in order to copy ceph.conf and Openstack keyrings from existing Ceph files for wanted services:  
-[external-ceph-guide.html](https://docs.openstack.org/kolla-ansible/latest/reference/storage/external-ceph-guide.html)  
+  
+3. copy ceph.conf file contents to Ansible Host /etc/kolla/ paths.  
+use [ceph.conf](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/etc/kolla/config/glance/ceph.conf) as the template. you can do so by creating a temp file and then copy it to multiple paths:  
+```
+nano ./ceph.conf
+cp ceph.conf /etc/kolla/config/cinder/
+cp ceph.conf /etc/kolla/config/glance/
+cp ceph.conf /etc/kolla/config/nova/
+```  
+  
+4. copy corresponding service keyrings to correct paths:  
+paste <content of `/etc/ceph/ceph.client.cinder.keyring` on controller>  
+to  
+<`/etc/kolla/config/cinder/ceph.client.cinder.keyring` on Ansible Host> and  
+<`/etc/kolla/config/cinder/cinder-backup/ceph.client.cinder.keyring` on Ansible Host> and  
+<`/etc/kolla/config/cinder/cinder-volume/ceph.client.cinder.keyring` on Ansible Host> and  
+<`/etc/kolla/config/nova/ceph.client.cinder.keyring` on Ansible Host>  
+  
+paste <content of `/etc/ceph/ceph.client.cinder-backup.keyring` on controller>  
+to  
+<`/etc/kolla/config/cinder/cinder-backup/ceph.client.cinder-backup.keyring` on Ansible Host>  
+  
+paste <content of `/etc/ceph/ceph.client.glance.keyring` on controller>  
+to  
+<`/etc/kolla/config/glance/ceph.client.glance.keyring` on Ansible Host>  
   
 ### Deploy Openstack Services:  
 1. Bootstrap servers with kolla deploy dependencies:  
