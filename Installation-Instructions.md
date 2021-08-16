@@ -57,16 +57,20 @@
 - create a directory for whole ceph and kolla deployment  
 ```
 mkdir ceph-kolla-ansible
-`cd ceph-kolla-ansible
+cd ceph-kolla-ansible
 ```  
   
 - create virtual env:  
-`python3 -m venv venv`  
-`source venv/bin/activate`  
+```
+python3 -m venv venv
+source venv/bin/activate
+```
   
 - clone ceph-ansible repo:  
-`git clone https://github.com/ceph/ceph-ansible.git`  
-`cd ceph-ansible`  
+```
+git clone https://github.com/ceph/ceph-ansible.git
+cd ceph-ansible
+```  
   
 - as we are going to use branch stable-6.0:  
 `git checkout stable-6.0`  
@@ -80,8 +84,10 @@ you can use [hosts file](https://github.com/afxinamini/kolla-ceph-ansible/blob/m
   
 - create all.yml deployment variable:  
 ceph-ansible have a well in-file documentation and you can use its samples to configure variables.  
-`cp group_vars/all.yml.sample group_vars/all.yml`  
-`nano group_vars/all.yml`  
+```
+cp group_vars/all.yml.sample group_vars/all.yml
+nano group_vars/all.yml
+```  
 or you can use [all.yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/group_vars/all.yml) as an example and edit it directly.  
 `nano group_vars/all.yml`  
   
@@ -109,9 +115,29 @@ if mons failed on quorum ensure that each node can reach each other by their hos
 Ref: https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html 
 
 ## Step 2: Deploy Kolla Ansible:
-### Install dependencies:  
-`sudo apt update  
-sudo apt install python3-dev libffi-dev gcc libssl-dev  
-pip install 'ansible<3.0'`  
+- Install dependencies:  
+```
+sudo apt update  
+sudo apt install python3-dev libffi-dev gcc libssl-dev
+source venv/bin/activate
+pip install 'ansible<3.0'
+```  
+  
+- Install Kolla-ansible:
+```
+pip install kolla-ansible
+```  
+- Prepare Kolla Environment:
+```
+sudo mkdir -p /etc/kolla
+sudo chown $USER:$USER /etc/kolla
 
+cp -r venv/share/kolla-ansible/etc_examples/kolla/* /etc/kolla
+cp /venv/share/kolla-ansible/ansible/inventory/* .
+```  
+  
+kolla-ansible provides a well in-file document and options for `/etc/kolla/globals.yml`.  
+you can edit the file or use [globals,yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/etc/kolla/globals.yml) as our kolla deployment config file.  
 
+- Prepare Inventory File:  
+as we are deploying openstack on a multiple node environment, we can use just copied inventory file or use [multinode](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/kolla/multinode).
