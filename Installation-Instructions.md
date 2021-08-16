@@ -55,16 +55,18 @@
 ## Step 1: Deploy Ceph Cluster
 ### On The Ansible Host
 - create a directory for whole ceph and kolla deployment  
-`mkdir ceph-kolla-ansible  
-cd ceph-kolla-ansible`  
+```
+mkdir ceph-kolla-ansible
+`cd ceph-kolla-ansible
+```  
   
 - create virtual env:  
-`python3 -m venv venv  
-source venv/bin/activate`  
+`python3 -m venv venv`  
+`source venv/bin/activate`  
   
 - clone ceph-ansible repo:  
-`git clone https://github.com/ceph/ceph-ansible.git  
-cd ceph-ansible`  
+`git clone https://github.com/ceph/ceph-ansible.git`  
+`cd ceph-ansible`  
   
 - as we are going to use branch stable-6.0:  
 `git checkout stable-6.0`  
@@ -78,8 +80,8 @@ you can use [hosts file](https://github.com/afxinamini/kolla-ceph-ansible/blob/m
   
 - create all.yml deployment variable:  
 ceph-ansible have a well in-file documentation and you can use its samples to configure variables.  
-`cp group_vars/all.yml.sample group_vars/all.yml  
-nano group_vars/all.yml`  
+`cp group_vars/all.yml.sample group_vars/all.yml`  
+`nano group_vars/all.yml`  
 or you can use [all.yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/group_vars/all.yml) as an example and edit it directly.  
 `nano group_vars/all.yml`  
   
