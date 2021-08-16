@@ -52,7 +52,7 @@
      - External(enp5s0):        10.20.33.4/24
 ---------------------------------------------------------------------
 # Deployment Steps:
-## Step 1: Deploy Ceph Cluster
+## Step 1: Deploy Ceph Cluster ([Reference](https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html))
 ### On The Ansible Host
 - create a directory for whole ceph and kolla deployment  
 ```
@@ -114,7 +114,7 @@ if mons failed on quorum ensure that each node can reach each other by their hos
 
 Ref: https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html 
 
-## Step 2: Deploy Kolla Ansible:
+## Step 2: Deploy Kolla Ansible ([Reference](https://docs.openstack.org/kolla-ansible/latest/user/quickstart.html)):
 - Install dependencies:  
 ```
 sudo apt update  
@@ -152,13 +152,14 @@ kolla-ansible provides a well in-file document and options for `/etc/kolla/globa
 you can edit the file or use [globals,yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/etc/kolla/globals.yml) as our kolla deployment config file.  
 `nano /etc/kolla/globals.yml`
 
-- Copy Ceph Config file and Keyrings:
-since kolla-ansible does not install ceph directly and uses an external Ceph we should integrate it with our existing Ceph backend:  
+- Copy Ceph Config file and Keyrings:  
+since kolla-ansible does not install Ceph directly and uses an external Ceph deployment,  
+we should integrate it with our existing Ceph backend:  
 ```
 mkdir -p /etc/kolla/config/{cinder,glance,nova}
 mkdir -p /etc/kolla/config/cinder/{cinder-backup,cinder-volume}
 ```  
-follow this reference in order to set up Ceph backend for wanted services:  
+follow this reference in order to copy ceph.conf and Openstack keyrings from existing Ceph files for wanted services:  
 [external-ceph-guide.html](https://docs.openstack.org/kolla-ansible/latest/reference/storage/external-ceph-guide.html)  
   
 - Deploy Openstack Services:  
@@ -167,3 +168,18 @@ kolla-ansible -i ./multinode bootstrap-servers
 kolla-ansible -i ./multinode prechecks
 kolla-ansible -i ./multinode deploy
 ```  
+  
+### Using OpenStack:  
+1. install openstack cli:  
+```
+pip install python3-openstackclient
+```  
+2. OpenStack requires an openrc file where credentials for admin user are set. To generate this file:  
+```
+kolla-ansible post-deploy
+. /etc/kolla/admin-openrc.sh
+```  
+3. There is a script that will create example networks, images, and so on.  
+```
+venv/share/kolla-ansible/init-runonce
+```
