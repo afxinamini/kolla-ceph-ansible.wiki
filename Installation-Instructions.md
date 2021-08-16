@@ -54,9 +54,9 @@
 # Deployment Steps:
 ## Step 1: Deploy Ceph Cluster
 ### On The Ansible Host
-- create a directory for whole ceph and kolla deployment 
-`mkdir ceph-kolla-ansible 
-cd ceph-kolla-ansible` 
+- create a directory for whole ceph and kolla deployment  
+`mkdir ceph-kolla-ansible  
+cd ceph-kolla-ansible`  
  
 - create virtual env: 
 `python3 -m venv venv 
