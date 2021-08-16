@@ -134,10 +134,36 @@ sudo chown $USER:$USER /etc/kolla
 
 cp -r venv/share/kolla-ansible/etc_examples/kolla/* /etc/kolla
 cp /venv/share/kolla-ansible/ansible/inventory/* .
-```  
+```   
   
+- Prepare Inventory File:  
+as we are deploying openstack on a multiple node environment, we can use just copied inventory file or use [multinode](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/kolla/multinode).  
+  
+- Check Connectivity:
+`ansible -i multinode all -m ping`  
+  
+- Generate Openstack Services Passwords:  
+`kolla-genpwd`  
+this command will generate a passwords file in `/etc/kolla/passwords.yml`  
+after passwords generation you can edit this file for custom password, for example Horizon admin login.  
+  
+- Edit Openstack Deployment Configs:  
 kolla-ansible provides a well in-file document and options for `/etc/kolla/globals.yml`.  
 you can edit the file or use [globals,yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/etc/kolla/globals.yml) as our kolla deployment config file.  
+`nano /etc/kolla/globals.yml`
 
-- Prepare Inventory File:  
-as we are deploying openstack on a multiple node environment, we can use just copied inventory file or use [multinode](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/kolla/multinode).
+- Copy Ceph Config file and Keyrings:
+since kolla-ansible does not install ceph directly and uses an external Ceph we should integrate it with our existing Ceph backend:  
+```
+mkdir -p /etc/kolla/config/{cinder,glance,nova}
+mkdir -p /etc/kolla/config/cinder/{cinder-backup,cinder-volume}
+```  
+follow this reference in order to set up Ceph backend for wanted services:  
+[external-ceph-guide.html](https://docs.openstack.org/kolla-ansible/latest/reference/storage/external-ceph-guide.html)  
+  
+- Deploy Openstack Services:  
+```
+kolla-ansible -i ./multinode bootstrap-servers
+kolla-ansible -i ./multinode prechecks
+kolla-ansible -i ./multinode deploy
+```  
