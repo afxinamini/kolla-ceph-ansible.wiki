@@ -109,7 +109,7 @@ Ref: https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html
 ## Step 2: Deploy Kolla Ansible:
 ### Install dependencies:  
 `sudo apt update  
-sudo apt install python3-dev libffi-dev gcc libssl-dev
+sudo apt install python3-dev libffi-dev gcc libssl-dev  
 pip install 'ansible<3.0'`  
 
 
