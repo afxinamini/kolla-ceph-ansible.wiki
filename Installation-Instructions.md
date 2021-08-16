@@ -52,69 +52,97 @@
      - External(enp5s0):        10.20.33.4/24
 ---------------------------------------------------------------------
 # Deployment Steps:
-## Step 1: Deploy Ceph Cluster ([Reference](https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html))
-### On The Ansible Host
-- create a directory for whole ceph and kolla deployment  
+  
+Since Kolla Ansible does not provide support for provisioning and configuring a Ceph cluster directly,we should use a tool dedicated to this purpose, such as:  
+- ceph-ansible  
+- cephadm  
+in this scenario we are going to use ceph-ansible and deploy its services directly on os (without containerization)  
+  
+## Step 1: Environment Preparation  
+**Since we are working with ansible following section commands runs on Ansible Host (bare metal server)**
+### Create a directory for whole ceph and kolla deployments:  
 ```
 mkdir ceph-kolla-ansible
 cd ceph-kolla-ansible
 ```  
-  
-- create virtual env:  
+
+### Create virtual env:  
 ```
 python3 -m venv venv
 source venv/bin/activate
-```
+```  
+    
+## Step 2: Deploy Ceph Cluster ([Reference](https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html))  
   
-- clone ceph-ansible repo:  
+### Clone ceph-ansible repo:  
 ```
 git clone https://github.com/ceph/ceph-ansible.git
 cd ceph-ansible
 ```  
   
-- as we are going to use branch stable-6.0:  
-`git checkout stable-6.0`  
+### Select ceph branch:  
+as we are going to use branch stable-6.0:  
+```
+git checkout stable-6.0
+```  
   
-- install ceph ansible requirements:  
-`pip install -r requirements.txt`  
+### Install ceph ansible requirements:  
+```
+pip install -r requirements.txt
+```  
   
-- create a hosts file  
-`nano hosts`  
+# Create a hosts file:  
+```
+nano hosts
+```  
 you can use [hosts file](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/hosts) as an example.  
   
-- create all.yml deployment variable:  
+### Create all.yml deployment variable:  
 ceph-ansible have a well in-file documentation and you can use its samples to configure variables.  
 ```
 cp group_vars/all.yml.sample group_vars/all.yml
 nano group_vars/all.yml
 ```  
 or you can use [all.yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/group_vars/all.yml) as an example and edit it directly.  
-`nano group_vars/all.yml`  
+```
+nano group_vars/all.yml
+```  
   
-- for more granule configuration edit specific sample files:  
+### For more granule configuration edit specific sample files:  
 in our case we edit the osds.yaml to specify osd disks.  
-`nano group_vars/osds.yml`  
+```
+nano group_vars/osds.yml
+```  
 you can use [osds.yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/group_vars/osds.yml) as an example.  
   
-- create playbook:  
+### Create playbook:  
 you can use ceph-ansible site.yml.sample  
-`mv site.yml.sample site.yml`  
+```
+mv site.yml.sample site.yml
+```  
 or  
-`nano site.yml`  
+```
+nano site.yml
+```  
 and then copy [site.yml](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/ceph-ansible/site.yml) in it.  
   
-- test conectivity:  
-`ansible -i hosts -m ping all`  
+### Test conectivity:  
+```
+ansible -i hosts -m ping all
+```  
   
-- deploy ceph cluster:  
-`ansible-playbook -i hosts site.yml`  
+### Deploy ceph cluster:  
+```
+ansible-playbook -i hosts site.yml
+```  
 
-if mons failed on quorum ensure that each node can reach each other by their hostnames edit /etc/hosts on every node:  
-`nano /etc/hosts`  
-
-Ref: https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html 
-
-## Step 2: Deploy Kolla Ansible ([Reference](https://docs.openstack.org/kolla-ansible/latest/user/quickstart.html)):
+If mons failed on quorum ensure that each node can reach each other by their hostnames,  
+edit /etc/hosts on every node and add IP Hostname properly:  
+```
+nano /etc/hosts
+```  
+---------------------------------------------------------------------
+## Step 2: Deploy Kolla Ansible ([Reference](https://docs.openstack.org/kolla-ansible/latest/user/quickstart.html)):  
 ### Install Dependencies:  
 ```
 sudo apt update  
