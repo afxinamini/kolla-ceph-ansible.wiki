@@ -205,7 +205,7 @@ on Ansible Host
 - paste content of `/etc/ceph/ceph.client.cinder-backup.keyring` on controller node  
 to:  
 `/etc/kolla/config/cinder/cinder-backup/ceph.client.cinder-backup.keyring` on Ansible Host  
-- paste content of `/etc/ceph/ceph.client.glance.keyring` on controller  
+- paste content of `/etc/ceph/ceph.client.glance.keyring` on controller node  
 to:  
 `/etc/kolla/config/glance/ceph.client.glance.keyring` on Ansible Host  
   
