@@ -225,18 +225,18 @@ cp ceph.conf /etc/kolla/config/nova/
 ```  
   
 4. copy corresponding service keyrings to correct paths:  
-- paste content of `/etc/ceph/ceph.client.cinder.keyring` on controller node  
-to:  
+- copy contents of `/etc/ceph/ceph.client.cinder.keyring` from controller node  
+and paste it to:  
 `/etc/kolla/config/cinder/ceph.client.cinder.keyring`,  
 `/etc/kolla/config/cinder/cinder-backup/ceph.client.cinder.keyring`,  
 `/etc/kolla/config/cinder/cinder-volume/ceph.client.cinder.keyring`, and  
 `/etc/kolla/config/nova/ceph.client.cinder.keyring`  
 on Ansible Host  
-- paste content of `/etc/ceph/ceph.client.cinder-backup.keyring` on controller node  
-to:  
+- copy contents of `/etc/ceph/ceph.client.cinder-backup.keyring` from controller node  
+and paste it to:  
 `/etc/kolla/config/cinder/cinder-backup/ceph.client.cinder-backup.keyring` on Ansible Host  
-- paste content of `/etc/ceph/ceph.client.glance.keyring` on controller node  
-to:  
+- copy contents of `/etc/ceph/ceph.client.glance.keyring` from controller node  
+and paste it to:  
 `/etc/kolla/config/glance/ceph.client.glance.keyring` on Ansible Host  
   
 ### Deploy Openstack Services:  
