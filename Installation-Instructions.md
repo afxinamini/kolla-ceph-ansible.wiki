@@ -58,7 +58,7 @@ we should use a tool dedicated to this purpose, such as:
 - ceph-ansible  
 - cephadm  
   
-in this scenario we are going to use ceph-ansible and deploy its services directly on os (without containerization)  
+in this scenario we are going to use ceph-ansible and deploy its services directly on VMs (without containerization)  
   
 ## Step 1: Environment Preparation  
 **Since we are working with ansible following section commands runs on Ansible Host (bare metal server)**
