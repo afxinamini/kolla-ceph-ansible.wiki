@@ -115,37 +115,49 @@ if mons failed on quorum ensure that each node can reach each other by their hos
 Ref: https://docs.ceph.com/projects/ceph-ansible/en/latest/index.html 
 
 ## Step 2: Deploy Kolla Ansible ([Reference](https://docs.openstack.org/kolla-ansible/latest/user/quickstart.html)):
-- Install dependencies:  
+### Install Dependencies:  
 ```
 sudo apt update  
 sudo apt install python3-dev libffi-dev gcc libssl-dev
+```
+since we are working with virtual environment:  
+```
 source venv/bin/activate
 pip install 'ansible<3.0'
 ```  
   
-- Install Kolla-ansible:
+### Install Kolla-ansible:
+1. Install kolla-ansible and its dependencies using pip.
 ```
 pip install kolla-ansible
 ```  
-- Prepare Kolla Environment:
+2. Create the /etc/kolla directory:  
 ```
 sudo mkdir -p /etc/kolla
 sudo chown $USER:$USER /etc/kolla
-
+```
+3. Copy globals.yml and passwords.yml to /etc/kolla directory:  
+```
 cp -r venv/share/kolla-ansible/etc_examples/kolla/* /etc/kolla
-cp /venv/share/kolla-ansible/ansible/inventory/* .
 ```   
+4. Copy all-in-one and multinode inventory files to the current directory.  
+```
+cp venv/share/kolla-ansible/ansible/inventory/* .
+```
+### Prepare Inventory File:  
+1. since we are deploying Openstack on a multi-node environment, we can use just copied inventory file or use [multinode](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/kolla/multinode).  
   
-- Prepare Inventory File:  
-as we are deploying openstack on a multiple node environment, we can use just copied inventory file or use [multinode](https://github.com/afxinamini/kolla-ceph-ansible/blob/master/kolla/multinode).  
+2. Check whether the configuration of inventory is correct or not, run::
+```
+ansible -i multinode all -m ping
+```  
   
-- Check Connectivity:
-`ansible -i multinode all -m ping`  
-  
-- Generate Openstack Services Passwords:  
-`kolla-genpwd`  
-this command will generate a passwords file in `/etc/kolla/passwords.yml`  
-after passwords generation you can edit this file for custom password, for example Horizon admin login.  
+### Generate Openstack Services Passwords:  
+Passwords used in our deployment are stored in /etc/kolla/passwords.yml file. All passwords are blank in this file and have to be filled either manually or by running random password generator:
+```
+kolla-genpwd
+```  
+after passwords generated you can edit this file for custom passwords, for example edit Horizon admin login.  
   
 - Edit Openstack Deployment Configs:  
 kolla-ansible provides a well in-file document and options for `/etc/kolla/globals.yml`.  
